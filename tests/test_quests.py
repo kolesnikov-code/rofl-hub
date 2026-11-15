@@ -198,3 +198,11 @@ def test_age_16_label_is_the_only_allowed_age():
     assert any("age" in e for e in validate_quest(dict(copy.deepcopy(q), age=18)))
     html = (Path(__file__).resolve().parents[1] / "static" / "webapp" / "index.html").read_text(encoding="utf-8")
     assert "qs_ageWarn" in html and 'localStorage.getItem("age16_"' in html
+
+
+def test_next_quest_scene_scrolls_to_its_first_line():
+    """16.11: после выбора длинная сцена открывалась с середины — теперь начало сцены встаёт под вкладки."""
+    from pathlib import Path
+    html = (Path(__file__).resolve().parents[1] / "static" / "webapp" / "index.html").read_text(encoding="utf-8")
+    assert "function questToTop(box)" in html and "questToTop(box);" in html
+    assert 'top.scrollIntoView({ block: "nearest" })' not in html

@@ -3725,6 +3725,16 @@
     box.querySelectorAll("[data-fx]").forEach(b => { b.onclick = () => { questFxGallery(box, b.dataset.fx); window.scrollTo(0, 0); }; });
     runFx(box, [cur.id]);   // галерея: исход замка и надпись зеркала — из пресета эффекта
   }
+  // Начало сцены — сразу под липкой полосой вкладок (было scrollIntoView «nearest»: длинный текст выше экрана
+  // оставался непрокрученным, и игрок попадал в середину или конец сцены)
+  function questToTop(box) {
+    const stage = box.querySelector(".qs-stage");
+    if (!stage) return;
+    const tabs = document.querySelector(".tabs");
+    const off = (tabs ? Math.max(0, tabs.getBoundingClientRect().bottom) : 0) + 6;
+    const top = stage.getBoundingClientRect().top;
+    if (top < off || top > window.innerHeight * 0.5) window.scrollTo(0, Math.max(0, window.scrollY + top - off));
+  }
   // Сцена квеста: выборы, 🔐 ввод ответа (ребус, шифр, код — сверяет сервер) и ⏱ таймер (время тоже считает сервер)
   function questScene(box, sc, result) {
     stopGameTimer();     // таймер прошлой сцены (и её атмосфера) — до отрисовки новой
@@ -3764,8 +3774,7 @@
         questScene(box, r, res);
         if (r.outcome) { vibrate(r.outcome !== "fail"); sparks(box.querySelector(".g-result:last-of-type"), r.outcome !== "fail"); }
         else if (r.wrong) vibrate(false);
-        const top = box.querySelector(".qs-text");
-        if (top && top.scrollIntoView) top.scrollIntoView({ block: "nearest" });
+        questToTop(box);   // новая сцена читается с первой строки, а не с середины (жалоба владельца 16.11)
       } catch (e) { stopGameTimer(); apiError(e); go("games"); }
     };
     box.querySelectorAll("[data-ch]").forEach(b => { b.onclick = () => step("/api/quest/choose", { i: Number(b.dataset.ch) }); });
