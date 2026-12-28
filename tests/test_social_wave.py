@@ -197,7 +197,7 @@ def test_avatar_is_one_robot_without_gender_switch():
     body = HTML[HTML.index("function avatarSvg(worn, look, skLvl)"):HTML.index("const effText =")]
     assert "gender" not in body
     # не человек: голова-экран на шее, корпус-ящик с приборами, руки с клешнями, гусеницы на катках
-    for part in ("robotEyes()", "antenna()", "neck()", "panel()", "prongs(s)", "TRACK(s)", "wheels()", "treads()"):
+    for part in ("robotEyes()", "antenna()", "neck()", "panel()", "prongs(s)", "tracks()", "FENDER(s)"):
         assert part in body, part
     for human in ("const leg = ", "const torso", "const hand = ", "fingers", "boot("):
         assert human not in body, human
@@ -207,7 +207,7 @@ def test_app_has_no_control_characters():
     import re
     bad = [(i, hex(ord(c))) for i, c in enumerate(HTML) if ord(c) < 32 and c not in "\n\r\t"]
     assert not bad, bad[:5]
-    assert "Heat)" + chr(92) + "b/g" in HTML
+    assert "Heat|TrkL|TrkR|Shade)" + chr(92) + "b/g" in HTML
 
 
 def test_immortal_skin_fire_has_unique_ids_and_artifacts_have_epic_names():
