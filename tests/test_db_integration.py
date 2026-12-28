@@ -3528,7 +3528,7 @@ async def test_quest_input_timer_and_annoyed_character(conn, global_db, monkeypa
         await client.close()
 
 
-# ---------------------------------------------------------------- 🧍 персонаж и костюмы, ничья (30.10)
+# ---------------------------------------------------------------- 🤖 персонаж и костюмы, ничья (30.10)
 async def test_draw_costs_nothing_and_gives_nothing(conn, global_db):
     pytest.importorskip("aiogram")
     from bots.main_bot.handlers.games import execute_solo_game_payout

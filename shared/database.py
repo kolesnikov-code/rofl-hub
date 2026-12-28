@@ -943,7 +943,7 @@ SCHEMA_STATEMENTS: list[str] = [
       END IF;
     END $$;
     """,
-    # --- 30.10 🧍 персонаж и костюмы (shared/gear.py) ---
+    # --- 30.10 🤖 персонаж и костюмы (shared/gear.py) ---
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS gender VARCHAR(1);",              # m | f | NULL — не выбран
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS suit VARCHAR(3);",                # действующий полный комплект
     "ALTER TABLE users ADD COLUMN IF NOT EXISTS suit_level SMALLINT;",
