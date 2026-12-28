@@ -116,28 +116,20 @@ def test_pass_order_builds_only_for_the_season_on_sale():
 
 
 # ---------------------------------------------------------------- приложение и тексты
-def test_avatar_is_drawn_with_hands_not_balls_and_no_param_shadowing():
+def test_avatar_robot_has_no_param_shadowing_and_glow_is_not_clipped():
     body = HTML[HTML.index("function avatarSvg(worn, look, skLvl)"):HTML.index("const effText =")]
     assert "const look" not in body and "const skin " not in body and "const worn" not in body
-    assert re.search(r"const hand = \w+ =>", body) and "fingers" in body
     assert 'filterUnits="userSpaceOnUse"' in body          # свечение не обрезается прямоугольником
 
 
-def test_avatar_is_one_silhouette_and_scientist_suit_is_drawn():
-    """Владелец 31.10: руки и ноги не «отдельно от туловища», у Ж без акцента на груди; учёный — свой рисунок."""
+def test_robot_suits_cover_every_slot_and_skin_paints_the_robot():
+    """28.12: аватар — робот; рисунки всех 6 костюмов на 5 слотах робота (общая карта SUIT_DECO), скин — свои детали."""
     body = HTML[HTML.index("function avatarSvg(worn, look, skLvl)"):HTML.index("const effText =")]
-    # контур всей фигуры одним проходом под заливками — стыков рук/ног с туловищем не видно
-    assert "[leg(-1), leg(1), boot(-1), boot(1), neck, arm(-1), arm(1), torso, hand(-1), hand(1), headD].map(" in body
-    assert "q4.5,5 9,0" not in body                          # линии груди больше нет
-    assert "kn:" in body                                     # колено/икра/лодыжка от параметра фигуры
-    # рисунки костюмов — общая карта SUIT_DECO; деталь без рисунка красится цветом костюма
     for slot in ("head", "body", "hands", "legs", "feet"):
         assert 'deco("' + slot + '")' in body, slot
-    # учёный: халат, шлем с визором-дисплеем (моргает), штаны с лампасом, ботинки
-    assert "sc: { head: () => scHead(), body: () => scBody(), legs: () => scLegs(), feet: () => scFeet() }" in body
-    assert 'attributeName="height"' in body                  # моргание на визоре
-    # электрик: каска с фонарём, куртка со светоотражающими полосами, краги с искрой, полосы на голенях, жёлтые носы
-    assert "el: { head: elHead, body: elBody, hands: elHands, legs: elLegs, feet: elFeet }" in body
+    for s in ("el", "mn", "ml", "st", "sc", "en"):
+        assert s + ": { head: " + s + "Head, body: " + s + "Body, hands: " + s + "Hands, legs: " + s + "Legs, feet: " + s + "Feet }" in body, s
+    assert "const SKIN_DECO = { head: skHead, body: skBody, hands: skHands, legs: skLegs, feet: skFeet };" in body
     paint = re.search(r"const SUIT_PAINT = (\{.*?\} \});", HTML, re.S).group(1)
     for suit in ("sc", "el"):
         assert re.search(suit + r": \{ head: .*?, body: .*?, hands: .*?, legs: .*?, feet: .*? \}", paint), suit

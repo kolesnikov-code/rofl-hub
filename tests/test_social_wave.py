@@ -195,7 +195,12 @@ def test_avatar_is_one_robot_without_gender_switch():
     """28.12: игра про роботов — один аватар-робот, кнопок М/Ж нет."""
     assert 'data-g="' not in HTML and "/api/gear/gender" not in HTML and "ps-gender" not in HTML
     body = HTML[HTML.index("function avatarSvg(worn, look, skLvl)"):HTML.index("const effText =")]
-    assert "robotFace()" in body and "antenna()" in body and "robotBody()" in body and "gender" not in body
+    assert "gender" not in body
+    # не человек: голова-экран на шее, корпус-ящик с приборами, руки с клешнями, гусеницы на катках
+    for part in ("robotEyes()", "antenna()", "neck()", "panel()", "prongs(s)", "TRACK(s)", "wheels()", "treads()"):
+        assert part in body, part
+    for human in ("const leg = ", "const torso", "const hand = ", "fingers", "boot("):
+        assert human not in body, human
 
 def test_app_has_no_control_characters():
     """31.10: в регулярку попал невидимый \x08 вместо \b — замена id молча не работала. Управляющих символов в коде нет."""
