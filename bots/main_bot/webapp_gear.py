@@ -4,7 +4,6 @@
 (/api/market/order|fill|cancel, товар g_<костюм>_<слот>, пол цены GEAR_MIN_PRICE, комиссия сгорает).
 
 GET  /api/gear            — всё для вкладки (надето, сумка, бонусы, цены прокачки, экзо, лимит сезона, лоты деталей)
-POST /api/gear/gender     — {"gender": "m"|"f"}
 POST /api/gear/equip      — {"suit", "slot", "level"}
 POST /api/gear/unequip    — {"slot"}
 POST /api/gear/upgrade    — {"suit", "slot", "level"} (level — текущий уровень детали)
@@ -126,10 +125,6 @@ async def _act(request: web.Request, action) -> web.Response:
 async def handle_ref_suit(request: web.Request) -> web.Response:
     """🤝 Полный костюм на выбор за активных друзей (вкладка «Друзья»)."""
     return await _act(request, lambda conn, uid, d: gear.claim_referral_suit(conn, uid, str(d.get("suit") or "")))
-
-
-async def handle_gender(request: web.Request) -> web.Response:
-    return await _act(request, lambda conn, uid, d: gear.set_gender(conn, uid, str(d.get("gender") or "")))
 
 
 async def handle_equip(request: web.Request) -> web.Response:
@@ -327,7 +322,6 @@ async def handle_gear_history(request: web.Request) -> web.Response:
 
 def register_gear_routes(app: web.Application) -> None:
     app.router.add_get("/api/gear", handle_gear)
-    app.router.add_post("/api/gear/gender", handle_gender)
     app.router.add_post("/api/gear/ref_suit", handle_ref_suit)
     app.router.add_post("/api/gear/equip", handle_equip)
     app.router.add_post("/api/gear/unequip", handle_unequip)

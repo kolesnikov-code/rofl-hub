@@ -1132,8 +1132,6 @@ MINIAPP: dict[str, str] = {
     "tab_persona": "🧍 Personaje",
     "ps_title": "🧍 PERSONAJE",
     "ps_hint": "Ponte un traje completo, 5 prendas del mismo traje: el bono funciona mientras lo lleves puesto.",
-    "ps_m": "M",
-    "ps_f": "F",
     "ps_slot_head": "Casco",
     "ps_slot_body": "Chaqueta",
     "ps_slot_hands": "Guantes",

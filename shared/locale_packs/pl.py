@@ -1100,8 +1100,6 @@ MINIAPP: dict[str, str] = {
     "tab_persona": "🧍 Postać",
     "ps_title": "🧍 POSTAĆ",
     "ps_hint": "Załóż pełny strój — 5 części jednego stroju: bonus działa, dopóki go nosisz.",
-    "ps_m": "M",
-    "ps_f": "K",
     "ps_slot_head": "Hełm",
     "ps_slot_body": "Kurtka",
     "ps_slot_hands": "Rękawice",

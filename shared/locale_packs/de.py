@@ -1126,8 +1126,6 @@ MINIAPP = {
     "tab_persona": "🧍 Charakter",
     "ps_title": "🧍 CHARAKTER",
     "ps_hint": "Trag einen kompletten Anzug — 5 Teile desselben Anzugs: Der Bonus wirkt, solange du ihn trägst.",
-    "ps_m": "M",
-    "ps_f": "W",
     "ps_slot_head": "Helm",
     "ps_slot_body": "Jacke",
     "ps_slot_hands": "Handschuhe",

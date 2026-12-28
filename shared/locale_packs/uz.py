@@ -1130,8 +1130,6 @@ MINIAPP: dict[str, str] = {
     "tab_persona": "🧍 Personaj",
     "ps_title": "🧍 PERSONAJ",
     "ps_hint": "To'liq kostyum kiy — bitta kostyumning 5 ta detali: bonus kostyum ustingda ekan ishlaydi.",
-    "ps_m": "E",
-    "ps_f": "A",
     "ps_slot_head": "Dubulg'a",
     "ps_slot_body": "Kurtka",
     "ps_slot_hands": "Qo'lqoplar",

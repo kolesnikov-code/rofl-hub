@@ -1146,8 +1146,6 @@ MINIAPP = {
     "tab_persona": "🧍 Personnage",
     "ps_title": "🧍 PERSONNAGE",
     "ps_hint": "Porte une tenue complète — 5 éléments de la même tenue : le bonus agit tant que tu la portes.",
-    "ps_m": "H",
-    "ps_f": "F",
     "ps_slot_head": "Casque",
     "ps_slot_body": "Veste",
     "ps_slot_hands": "Gants",

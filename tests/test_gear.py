@@ -170,11 +170,11 @@ def test_gear_texts_in_every_language():
     assert {"gear_upgrade", "gear_exo", "suit_miner"} <= set(HISTORY_REASONS)
 
 
-def test_app_has_persona_tab_with_gender_switch_and_market():
+def test_app_has_persona_tab_with_robot_avatar_and_market():
     html = (ROOT / "static" / "webapp" / "index.html").read_text(encoding="utf-8")
     assert "persona: viewPersona" in html and 'persona: "gear"' in html
-    assert '"/api/gear/gender"' in html and '"/api/market/order"' in html and '"/api/gear/exo"' in html
-    for key in ("tab_persona", "ps_m", "ps_f", "ps_slot_head", "ps_suit_exo", "ps_upg_en", "raid_note_suit"):
+    assert '"/api/gear/gender"' not in html and '"/api/market/order"' in html and '"/api/gear/exo"' in html
+    for key in ("tab_persona", "ps_slot_head", "ps_suit_exo", "ps_upg_en", "raid_note_suit"):
         assert key + ":" in html, key
     ru = html[html.index("    ru: {"):html.index("    en: {")]
     assert not re.search(r"ps_[A-Za-z_]+: \"[^\"]*(Стажер|[Рр]офл)", ru)
@@ -184,7 +184,8 @@ def test_gear_routes_and_flag_registered():
     from bots.main_bot.webapp import create_webapp
     from shared.feature_flags import FLAG_DEFAULTS, FLAG_TITLES
     paths = {r.resource.canonical for r in create_webapp("123456:TEST").router.routes() if r.resource}
-    assert {"/api/gear", "/api/gear/gender", "/api/gear/equip", "/api/gear/unequip", "/api/gear/upgrade",
+    assert "/api/gear/gender" not in paths
+    assert {"/api/gear", "/api/gear/equip", "/api/gear/unequip", "/api/gear/upgrade",
             "/api/gear/exo"} <= paths
     assert FLAG_DEFAULTS["gear"] is True and "gear" in FLAG_TITLES
 

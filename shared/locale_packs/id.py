@@ -1129,8 +1129,6 @@ MINIAPP = {
     "tab_persona": "🧍 Karakter",
     "ps_title": "🧍 KARAKTER",
     "ps_hint": "Pakai kostum lengkap — 5 bagian dari kostum yang sama: bonusnya aktif selama kamu memakainya.",
-    "ps_m": "L",
-    "ps_f": "P",
     "ps_slot_head": "Helm",
     "ps_slot_body": "Jaket",
     "ps_slot_hands": "Sarung tangan",

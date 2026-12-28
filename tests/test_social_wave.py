@@ -191,11 +191,11 @@ def test_every_suit_has_its_own_drawing_and_level_tiers():
     assert "const TIER = {" in HTML and 'id="psCamo"' in HTML and "t(lv(slot))" in HTML
 
 
-def test_gender_switch_is_instant_without_reloading_the_tab():
-    """31.10: М/Ж меняет аватар на месте, сохранение — фоном (откат при ошибке); вкладка не перерисовывается."""
-    assert 'post("/api/gear/gender", { gender: g })' in HTML and 'ava.outerHTML = avatarSvg(to' in HTML
-    assert 'act(b, "/api/gear/gender"' not in HTML
-
+def test_avatar_is_one_robot_without_gender_switch():
+    """28.12: игра про роботов — один аватар-робот, кнопок М/Ж нет."""
+    assert 'data-g="' not in HTML and "/api/gear/gender" not in HTML and "ps-gender" not in HTML
+    body = HTML[HTML.index("function avatarSvg(worn, look, skLvl)"):HTML.index("const effText =")]
+    assert "robotFace()" in body and "antenna()" in body and "robotBody()" in body and "gender" not in body
 
 def test_app_has_no_control_characters():
     """31.10: в регулярку попал невидимый \x08 вместо \b — замена id молча не работала. Управляющих символов в коде нет."""

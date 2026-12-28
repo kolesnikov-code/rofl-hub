@@ -56,7 +56,6 @@ from shared.resources import RESOURCE_ICONS, InsufficientResources, spend_bundle
 logger = logging.getLogger(__name__)
 
 ALL_GEAR_SUITS = GEAR_SUITS + (GEAR_EXO,)
-GENDERS = ("m", "f")
 
 
 class GearError(Exception):
@@ -148,12 +147,6 @@ async def _lock(conn, user_id: int):
     if row is None:
         raise GearError("common.no_profile")
     return row
-
-
-async def set_gender(conn, user_id: int, gender: str) -> None:
-    if gender not in GENDERS:
-        raise GearError("gear.err_unknown")
-    await conn.execute("UPDATE users SET gender = $2 WHERE user_id = $1", user_id, gender)
 
 
 async def equip(conn, user_id: int, suit: str, slot: str, level: int, now: datetime) -> tuple[str | None, int]:

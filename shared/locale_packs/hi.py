@@ -1176,8 +1176,6 @@ MINIAPP: dict[str, str] = {
     "tab_persona": "🧍 किरदार",
     "ps_title": "🧍 किरदार",
     "ps_hint": "पूरा सूट पहनो — एक ही सूट के 5 हिस्से: जब तक पहना है, बोनस चलता है।",
-    "ps_m": "M",
-    "ps_f": "F",
     "ps_slot_head": "हेलमेट",
     "ps_slot_body": "जैकेट",
     "ps_slot_hands": "दस्ताने",

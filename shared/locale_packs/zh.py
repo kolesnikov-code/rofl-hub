@@ -1120,8 +1120,6 @@ MINIAPP = {
     "tab_persona": "🧍 角色",
     "ps_title": "🧍 角色",
     "ps_hint": "穿上完整套装——同一套的 5 个部件：穿着时加成生效。",
-    "ps_m": "男",
-    "ps_f": "女",
     "ps_slot_head": "头盔",
     "ps_slot_body": "夹克",
     "ps_slot_hands": "手套",

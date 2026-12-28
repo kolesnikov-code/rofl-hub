@@ -1114,8 +1114,6 @@ MINIAPP = {
     "tab_persona": "🧍 Personaggio",
     "ps_title": "🧍 PERSONAGGIO",
     "ps_hint": "Indossa una tuta completa, 5 pezzi della stessa tuta: il bonus funziona finché la indossi.",
-    "ps_m": "M",
-    "ps_f": "F",
     "ps_slot_head": "Casco",
     "ps_slot_body": "Giacca",
     "ps_slot_hands": "Guanti",

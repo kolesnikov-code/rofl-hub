@@ -1151,8 +1151,6 @@ MINIAPP = {
     "tab_persona": "🧍 Personagem",
     "ps_title": "🧍 PERSONAGEM",
     "ps_hint": "Vista um traje completo — 5 peças do mesmo traje: o bônus vale enquanto você o usa.",
-    "ps_m": "M",
-    "ps_f": "F",
     "ps_slot_head": "Capacete",
     "ps_slot_body": "Jaqueta",
     "ps_slot_hands": "Luvas",
